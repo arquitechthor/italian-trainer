@@ -8,6 +8,8 @@
  * desbloquean una, hay que superar las dos). Se SUPERA acertando al menos el 80 % de sus ejercicios.
  * Progreso en localStorage "<clave>.progreso": { "<id>": { superada: "AAAA-MM-DD", mejor: 0–100 } }.
  * Todo acceso a localStorage va en try/catch: sin almacenamiento la web funciona, solo que no recuerda.
+ * Con la cuenta Kopi (assets/cuenta.js) el progreso se sincroniza: guardar() lanza "curso:guardado" y lo que
+ * llega de otro dispositivo lanza "curso:sincronizado" (la portada y la lección se repintan).
  */
 (function () {
   const C = window.CURSO_CONFIG;
@@ -49,6 +51,8 @@
   function guardar(nombre, valor) {
     try {
       localStorage.setItem(clave(nombre), JSON.stringify(valor));
+      // Aviso para assets/cuenta.js, que sube a la cuenta Kopi lo que haya que sincronizar.
+      document.dispatchEvent(new CustomEvent('curso:guardado', { detail: nombre }));
       return true;
     } catch {
       return false;

@@ -248,6 +248,13 @@
       ${sig.length ? `<div><h2>${esc(C.textoSiguientes)}</h2><ul>${sig.map(item).join('')}</ul></div>` : `<div><h2>${esc(C.textoSiguientes)}</h2><p>${esc(C.textoFinal)}</p></div>`}`;
   }
 
+  // Con la cuenta Kopi, lo que llega de otro dispositivo puede desbloquear o superar esta lección.
+  document.addEventListener('curso:sincronizado', () => {
+    const antes = cuerpo.querySelector('.ejercicio, .text-faint') && !cuerpo.querySelector('.ejercicio');
+    document.getElementById('leccion-cab').innerHTML = cabecera();
+    pintarSiguientes();
+    if (antes && K.estado(l) !== 'bloqueada') rondaNueva();
+  });
   rondaNueva();
   pintarSiguientes();
 })();

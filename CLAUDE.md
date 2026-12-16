@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **Italian Trainer** (`italian-trainer`, one of the independent repos of the `kopi/` workspace, see `../CLAUDE.md`): a free course of italiano for
 Spanish speakers, static site on **GitHub Pages** from `main` / root at `https://arquitechthor.github.io/italian-trainer/` (no
 workflow, `.nojekyll`; commit straight to `main`). Plain HTML/CSS/JS, no build, no dependencies, no third-party
-requests. All UI text in **Spanish**; content in italiano is marked with `lang`.
+requests other than the optional Kopi account. All UI text in **Spanish**; content in italiano is marked with `lang`.
 
 Created on 2026-12-16 together with its sibling **English Trainer (`../english-trainer`)**: both share the same
 **lesson engine**, copied in both repos (copy, don't link — keep fixes in sync): `assets/datos.js` (window.Curso:
@@ -25,6 +25,13 @@ the "Tema" block). What differs: `assets/config.js` (window.CURSO_CONFIG: storag
 - **Unlock rule:** a lesson is available when **all** its `requiere` are passed; passed = at least 80 % right at the
   first attempt of each exercise. Progress in `localStorage` `italian-trainer.progreso` (`{ id: { superada, mejor } }`) and voice
   speed in `italian-trainer.voz`; every access in try/catch. Locked lessons can be read; their exercises open when unlocked.
+- **Optional Kopi account** (since 2026-12-16): `assets/cuenta.js` (window.SpiderCuenta) is Tech Trainer's file with
+  its `SITIO` block built from `assets/config.js`, so it is identical in both language repos; keep the shared part in
+  sync with `../tech-trainer/assets/cuenta.js`. `cuenta.html` + `assets/pagina-cuenta.js` (redirect URI and account
+  page). Site id `italian-trainer` in the API (`STUDY_SITES` of the kopi-study Lambdas and the Cognito callback URLs, see
+  `../kopi-media-admin/documentation/scripts/bootstrap-study-progress.ps1`). Only `italian-trainer.progreso` is synced
+  (`datos.js` fires `curso:guardado`; remote changes fire `curso:sincronizado`, the home and the lesson repaint);
+  first sync merges per lesson (earliest `superada`, best `mejor`). «Empezar de cero» also clears it in the account.
 - **Exercise answers:** `escribe` ignores case, punctuation and accents (missing accents get a warning); list every
   accepted variant in `respuestas` (first one is shown as the solution). `ordena` shows `palabras` shuffled.
 - Same nav pattern and closing `.footer-sitios` line as the owner's other sites (policy "Mismo menú y pie" in

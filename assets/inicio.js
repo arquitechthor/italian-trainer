@@ -60,5 +60,6 @@
     b.textContent = '¿Seguro? Pulsa otra vez para borrar tu progreso';
   });
 
+  document.addEventListener('curso:sincronizado', pintar);
   pintar();
 })();

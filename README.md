@@ -9,7 +9,8 @@ Curso de **italiano** para hispanohablantes, gratuito y sin cuenta, en forma de 
   y escuchar.
 - Se supera acertando el 80 % a la primera. Una lección se desbloquea cuando superas **todas** las que requiere: a
   veces son dos.
-- El progreso se guarda solo en tu navegador (`localStorage`). Sin cookies, sin analítica y sin recursos de terceros.
+- El progreso se guarda en tu navegador (`localStorage`) y, si quieres, también en tu cuenta Kopi para tenerlo en cualquier
+  dispositivo (la misma que en AWS Trainer, Tech Trainer y AI Trainer). Sin cookies, sin analítica y sin recursos de terceros.
 
 ## Desarrollo
 
