@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Italian Trainer — aprende italiano viajando por Italia</title>
+<meta name="description" content="Curso de italiano para hispanohablantes en forma de viaje por Italia: cada ciudad es una lección con vocabulario, pronunciación, gramática y ejercicios.">
+<link rel="canonical" href="https://arquitechthor.github.io/italian-trainer/">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-logo" src="assets/logo.svg" alt="" width="32" height="32">
+      Italian Trainer
+    </a>
+    <div class="nav-links">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="index.html#mapa">Mapa</a>
+      <a href="index.html#lecciones">Lecciones</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1">
+<header class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow">Curso de italiano · Gratis · Sin cuenta</span>
+    <h1>Aprende italiano <span class="acento">viajando por Italia</span></h1>
+    <p class="hero-desc">Cada ciudad es una lección: vocabulario con pronunciación, explicaciones pensadas para hispanohablantes y ejercicios. Al superar una lección se abren las rutas hacia las siguientes ciudades; algunas solo se alcanzan después de visitar dos.</p>
+    <div class="progreso-resumen" id="progreso-resumen" aria-live="polite"></div>
+  </div>
+</header>
+
+<section class="seccion" id="mapa">
+  <div class="container">
+    <h2>Il viaggio</h2>
+    <p class="text-faint">Empieza en Roma. Las ciudades en color están disponibles; las grises, aún bloqueadas. Las rutas que llegan a una ciudad son las lecciones que tienes que superar antes.</p>
+    <div class="mapa-marco"><div id="mapa-dibujo"><p class="text-faint">Cargando el mapa…</p></div></div>
+    <ul class="leyenda" aria-label="Leyenda">
+        <li><span class="muestra muestra-superada" aria-hidden="true"></span>Superada</li>
+        <li><span class="muestra muestra-disponible" aria-hidden="true"></span>Disponible</li>
+        <li><span class="muestra muestra-bloqueada" aria-hidden="true"></span>Bloqueada</li>
+        <li><span class="muestra muestra-ruta" aria-hidden="true"></span>Ruta (requisito)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="seccion" id="lecciones">
+  <div class="container">
+    <h2>Todas las paradas</h2>
+    <ol class="lista-lecciones" id="lista-lecciones"></ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="nav-logo" src="assets/logo.svg" alt="" width="24" height="24" style="width:24px;height:24px;">
+        © 2026 Héctor Guzmán · Proyecto personal
+      </div>
+      <div class="footer-links">
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="https://github.com/arquitechthor/italian-trainer">Código fuente</a>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Sitio personal, educativo y sin fines comerciales: sin publicidad, sin cookies y sin seguimiento. Tu progreso se
+      guarda solo en tu navegador. Contenido original bajo
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+      · <a href="aviso-legal.html">Aviso legal y privacidad</a>.
+    </p>
+    <nav class="footer-sitios" aria-label="Webs de Héctor Guzmán">
+      <a href="https://kopitools.link">Kopi Tools</a>
+      <a href="https://arquitechthor.github.io/aws-trainer/">AWS Trainer</a>
+      <a href="https://arquitechthor.github.io/tech-trainer/">Tech Trainer</a>
+      <a href="https://arquitechthor.github.io/ai-trainer/">AI Trainer</a>
+      <a href="https://arquitechthor.github.io/english-trainer/">English Trainer</a>
+      <a href="https://arquitechthor.github.io/italian-trainer/" aria-current="true">Italian Trainer</a>
+      <a href="https://arquitechthor.github.io/#kopi-chess">Kopi Chess</a>
+      <a href="https://arquitechthor.github.io/#prompt-quest">Prompt Quest</a>
+      <a href="https://arquitechthor.github.io/">Arquitechthor</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/nav.js" defer></script>
+<script src="assets/config.js" defer></script>
+<script src="assets/datos.js" defer></script>
+<script src="assets/mapa.js" defer></script>
+<script src="assets/inicio.js" defer></script>
+</body>
+</html>

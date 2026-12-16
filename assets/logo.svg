@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Coliseo estilizado: travertino sobre ladrillo -->
+  <rect width="64" height="64" rx="14" fill="#a8462a"/>
+  <path d="M8 50V24c0-5 11-9 24-9s24 4 24 9v26z" fill="#f2e3c4"/>
+  <path d="M8 24c0 5 11 8 24 8s24-3 24-8" fill="none" stroke="#7a4b28" stroke-width="1.6"/>
+  <g fill="#7a4b28">
+    <path d="M12 50v-9a2.5 2.5 0 0 1 5 0v9zM20 50v-9a2.5 2.5 0 0 1 5 0v9zM29.5 50v-9a2.5 2.5 0 0 1 5 0v9zM39 50v-9a2.5 2.5 0 0 1 5 0v9zM47 50v-9a2.5 2.5 0 0 1 5 0v9z"/>
+    <path d="M13 36v-3.5a2 2 0 0 1 4 0V36zM21 37v-3.5a2 2 0 0 1 4 0V37zM30 37.5V34a2 2 0 0 1 4 0v3.5zM39 37v-3.5a2 2 0 0 1 4 0V37zM47 36v-3.5a2 2 0 0 1 4 0V36z"/>
+  </g>
+  <path d="M6 50h52" stroke="#5e2414" stroke-width="3" stroke-linecap="round"/>
+</svg>
