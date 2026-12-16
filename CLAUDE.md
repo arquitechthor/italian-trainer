@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **Italian Trainer** (`italian-trainer`, one of the independent repos of the `kopi/` workspace, see `../CLAUDE.md`): a free course of italiano for
 Spanish speakers, static site on **GitHub Pages** from `main` / root at `https://arquitechthor.github.io/italian-trainer/` (no
 workflow, `.nojekyll`; commit straight to `main`). Plain HTML/CSS/JS, no build, no dependencies, no third-party
-requests other than the optional Kopi account. All UI text in **Spanish**; content in italiano is marked with `lang`.
+requests other than the Kopi account (progress). All UI text in **Spanish**; content in italiano is marked with `lang`.
 
 Created on 2026-12-16 together with its sibling **English Trainer (`../english-trainer`)**: both share the same
 **lesson engine**, copied in both repos (copy, don't link — keep fixes in sync): `assets/datos.js` (window.Curso:
@@ -23,19 +23,38 @@ the "Tema" block). What differs: `assets/config.js` (window.CURSO_CONFIG: storag
   (types and fields documented at the top of `assets/leccion.js`). Lessons must come after the ones they require
   (that order is also the station/stop number).
 - **Unlock rule:** a lesson is available when **all** its `requiere` are passed; passed = at least 80 % right at the
-  first attempt of each exercise. Progress in `localStorage` `italian-trainer.progreso` (`{ id: { superada, mejor } }`) and voice
-  speed in `italian-trainer.voz`; every access in try/catch. Locked lessons can be read; their exercises open when unlocked.
-- **Optional Kopi account** (since 2026-12-16): `assets/cuenta.js` (window.SpiderCuenta) is Tech Trainer's file with
-  its `SITIO` block built from `assets/config.js`, so it is identical in both language repos; keep the shared part in
-  sync with `../tech-trainer/assets/cuenta.js`. `cuenta.html` + `assets/pagina-cuenta.js` (redirect URI and account
-  page). Site id `italian-trainer` in the API (`STUDY_SITES` of the kopi-study Lambdas and the Cognito callback URLs, see
-  `../kopi-media-admin/documentation/scripts/bootstrap-study-progress.ps1`). Only `italian-trainer.progreso` is synced
-  (`datos.js` fires `curso:guardado`; remote changes fire `curso:sincronizado`, the home and the lesson repaint);
-  first sync merges per lesson (earliest `superada`, best `mejor`). «Empezar de cero» also clears it in the account.
+  first attempt of each exercise. Progress in the Kopi account as `italian-trainer.progreso` (`{ id: { superada, mejor } }`); voice
+  speed in `localStorage` `italian-trainer.voz` (try/catch). Locked lessons can be read; their exercises open when unlocked.
+- **Kopi account** (see "Progress requires the Kopi account"): `config.js` declares `KOPI_SITIO` (site `italian-trainer`),
+  `datos.js` routes `progreso` to the account and exposes `Curso.puede/avisoCuenta`; `leccion.js` shows the notice
+  instead of the exercises and `inicio.js` hides «Empezar de cero» without it.
 - **Exercise answers:** `escribe` ignores case, punctuation and accents (missing accents get a warning); list every
   accepted variant in `respuestas` (first one is shown as the solution). `ordena` shows `palabras` shuffled.
 - Same nav pattern and closing `.footer-sitios` line as the owner's other sites (policy "Mismo menú y pie" in
   `../kopi-docs/politicas.md`), but with its own light theme. `aviso-legal.html` must cover anything stored.
+
+## Progress requires the Kopi account (shared `assets/cuenta.js`)
+
+Since 2026-12-16 **all progress and every evaluation require the user's Kopi account** (user's decision): without a
+session — or with an account still pending admin approval — everything can be read, but quizzes, exercises,
+simulacros, practice, games, queue, "read" marks and self-assessment show the "Entra con tu cuenta Kopi" notice
+instead. Progress is **not** stored in the browser any more: `assets/cuenta.js` loads it from the account into
+memory (`GET /study/{site}/progress`) and saves every change straight to it (`PUT`, grouping changes ~0.8 s apart,
+`keepalive` on `pagehide`; the server merges per key, newest wins). Old local progress keys are deleted on load
+(discarded on purpose). Only device preferences (voice, map view, game settings…) stay in `localStorage`.
+
+- `assets/cuenta.js` and `assets/pagina-cuenta.js` are **identical in every study site** (aws-trainer, tech-trainer,
+  ai-trainer, english-trainer, italian-trainer): never edit them in one repo only. A site only declares
+  `window.KOPI_SITIO` (`site` id in the API, `nombre`, `claves` = API name → key the site asks for, optional `ajenas`
+  read-only keys of another site, `clavesAntiguas` to delete, `eventoSincronizado`) **before** loading `cuenta.js`.
+- API of `window.KopiCuenta` (alias `SpiderCuenta`): `listo` (promise: progress loaded or no session), `puede()`,
+  `leer(clave)`, `escribir(clave, valor)`, `aviso(que)` (HTML of the notice), `cargar()`, `entrar()`, `salir()`,
+  `borrarRemoto()`, `alCambiar(fn)`. The site's data loader awaits `listo` inside its `cargar()`, so anything
+  rendered after it reads the account's progress synchronously.
+- A new study site needs: its id added to `STUDY_SITES` of the three `kopi-study` Lambdas and its `cuenta.html`
+  to the callback/logout URLs of the Cognito App Client `kopi-study-client` (see
+  `../kopi-media-admin/documentation/scripts/bootstrap-study-progress.ps1`), then copy both files and declare
+  `KOPI_SITIO`. Policy "Progreso solo con cuenta Kopi" in `../kopi-docs/politicas.md`.
 
 ## Checking changes
 

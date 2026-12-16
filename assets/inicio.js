@@ -33,7 +33,7 @@
       <div class="barra" role="progressbar" aria-label="Lecciones superadas" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${superadas}"><span style="width:${pct}%"></span></div>
       <div class="resumen-acciones">
         ${siguiente ? `<a class="btn btn-primario" href="${esc(K.urlLeccion(siguiente.id))}">${superadas ? 'Continuar' : 'Empezar'}: ${esc(siguiente.titulo)} →</a>` : `<p>${esc(C.textoFinal)}</p>`}
-        ${superadas ? '<button class="btn btn-secundario btn-sm" type="button" id="reiniciar">Empezar de cero</button>' : ''}
+        ${superadas && K.puede() ? '<button class="btn btn-secundario btn-sm" type="button" id="reiniciar">Empezar de cero</button>' : ''}
       </div>`;
     window.CursoMapa.dibujar(mapa, datos, prog);
     lista.innerHTML = datos.lecciones.map((l, i) => {
@@ -61,5 +61,6 @@
   });
 
   document.addEventListener('curso:sincronizado', pintar);
+  if (window.KopiCuenta) window.KopiCuenta.alCambiar(pintar);
   pintar();
 })();

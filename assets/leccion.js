@@ -168,6 +168,10 @@
   function rondaNueva() {
     const est = K.estado(l);
     primeros = new Map();
+    if (!K.puede()) {
+      cuerpo.innerHTML = K.avisoCuenta('hacer los ejercicios y guardar tu progreso');
+      return;
+    }
     if (est === 'bloqueada') {
       cuerpo.innerHTML = `<p class="text-faint">Los ejercicios se abren cuando superes ${(l.requiere || []).map((r) => enlace(datos.porId.get(r))).join(' y ')}.</p>`;
       return;
@@ -250,11 +254,12 @@
 
   // Con la cuenta Kopi, lo que llega de otro dispositivo puede desbloquear o superar esta lección.
   document.addEventListener('curso:sincronizado', () => {
-    const antes = cuerpo.querySelector('.ejercicio, .text-faint') && !cuerpo.querySelector('.ejercicio');
     document.getElementById('leccion-cab').innerHTML = cabecera();
     pintarSiguientes();
-    if (antes && K.estado(l) !== 'bloqueada') rondaNueva();
+    if (!cuerpo.querySelector('.ejercicio') && K.puede()) rondaNueva();
   });
+  // Al entrar con la cuenta (o si queda pendiente de aprobación), los ejercicios aparecen o se cambia el aviso.
+  if (window.KopiCuenta) window.KopiCuenta.alCambiar(() => { if (!cuerpo.querySelector('.ejercicio')) rondaNueva(); });
   rondaNueva();
   pintarSiguientes();
 })();

@@ -6,10 +6,10 @@
  * Lecciones: data/lecciones.json → { lecciones: [{ id, titulo, requiere: [ids], ... }] }.
  * Una lección está DISPONIBLE cuando se han superado todas las de "requiere" (si dos lecciones
  * desbloquean una, hay que superar las dos). Se SUPERA acertando al menos el 80 % de sus ejercicios.
- * Progreso en localStorage "<clave>.progreso": { "<id>": { superada: "AAAA-MM-DD", mejor: 0–100 } }.
- * Todo acceso a localStorage va en try/catch: sin almacenamiento la web funciona, solo que no recuerda.
- * Con la cuenta Kopi (assets/cuenta.js) el progreso se sincroniza: guardar() lanza "curso:guardado" y lo que
- * llega de otro dispositivo lanza "curso:sincronizado" (la portada y la lección se repintan).
+ * Progreso en la cuenta Kopi (assets/cuenta.js, común a las webs de estudio): "<clave>.progreso" =
+ * { "<id>": { superada: "AAAA-MM-DD", mejor: 0–100 } }. Sin sesión aprobada no se puede evaluar ni guardar.
+ * Lo que llega de otro dispositivo lanza "curso:sincronizado" (la portada y la lección se repintan). Las
+ * preferencias (velocidad de la voz) siguen en localStorage, siempre en try/catch.
  */
 (function () {
   const C = window.CURSO_CONFIG;
@@ -25,9 +25,14 @@
     return res.json();
   }
 
+  const cuenta = () => window.KopiCuenta;
+  const DE_LA_CUENTA = new Set(Object.values(window.KOPI_SITIO.claves));
+
   function cargar() {
     if (!cache) {
-      cache = json('data/lecciones.json').then((d) => {
+      // Se espera también al progreso de la cuenta Kopi: después de cargar(), progreso() ya lo tiene.
+      const listo = cuenta() ? cuenta().listo.catch(() => null) : Promise.resolve();
+      cache = Promise.all([json('data/lecciones.json'), listo]).then(([d]) => {
         const porId = new Map(d.lecciones.map((l) => [l.id, l]));
         const desbloquea = new Map(d.lecciones.map((l) => [l.id, []]));
         for (const l of d.lecciones) for (const r of l.requiere || []) desbloquea.get(r).push(l.id);
@@ -40,6 +45,10 @@
   const clave = (nombre) => `${C.clave}.${nombre}`;
 
   function leer(nombre, porDefecto = {}) {
+    if (DE_LA_CUENTA.has(clave(nombre))) {
+      const v = cuenta() ? cuenta().leer(clave(nombre)) : null;
+      return v ? JSON.parse(JSON.stringify(v)) : porDefecto;
+    }
     try {
       const v = JSON.parse(localStorage.getItem(clave(nombre)) || 'null');
       return v ?? porDefecto;
@@ -49,10 +58,9 @@
   }
 
   function guardar(nombre, valor) {
+    if (DE_LA_CUENTA.has(clave(nombre))) return Boolean(cuenta() && cuenta().escribir(clave(nombre), valor));
     try {
       localStorage.setItem(clave(nombre), JSON.stringify(valor));
-      // Aviso para assets/cuenta.js, que sube a la cuenta Kopi lo que haya que sincronizar.
-      document.dispatchEvent(new CustomEvent('curso:guardado', { detail: nombre }));
       return true;
     } catch {
       return false;
@@ -106,5 +114,9 @@
 
   const urlLeccion = (id) => url(`leccion.html?id=${encodeURIComponent(id)}`);
 
-  window.Curso = { C, APROBADO, url, json, cargar, leer, guardar, progreso, estado, registrar, reiniciar, esc, normalizar, hoy, formatoFecha, urlLeccion };
+  /** Se puede evaluar y guardar progreso: sesión Kopi aprobada y progreso cargado. */
+  const puede = () => Boolean(cuenta() && cuenta().puede());
+  const avisoCuenta = (que) => (cuenta() ? cuenta().aviso(que) : '');
+
+  window.Curso = { puede, avisoCuenta, C, APROBADO, url, json, cargar, leer, guardar, progreso, estado, registrar, reiniciar, esc, normalizar, hoy, formatoFecha, urlLeccion };
 })();

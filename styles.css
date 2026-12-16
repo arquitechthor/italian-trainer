@@ -160,6 +160,12 @@ p { margin: 0 0 1em; }
 .panel-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px; }
 .callout-warn { background: var(--aviso-fondo); border-color: var(--aviso); }
 
+/* ── Aviso de cuenta Kopi (assets/cuenta.js, común a las webs de estudio) ── */
+.kopi-aviso { border: 1px dashed var(--borde-fuerte); border-radius: var(--radio); padding: 14px 18px; background: var(--superficie); margin: 8px 0; }
+.kopi-aviso p { margin: 0 0 8px; }
+.kopi-aviso p:last-child { margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.kopi-aviso-mas { font-size: 14px; }
+
 /* ── Pie ─────────────────────────────────────────────────── */
 footer { border-top: 1px solid var(--borde); background: var(--pie-fondo); padding: 28px 0 32px; font-size: 14px; color: var(--texto-suave); }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 12px; }
