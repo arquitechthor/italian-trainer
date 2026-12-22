@@ -32,6 +32,9 @@ the "Tema" block). What differs: `assets/config.js` (window.CURSO_CONFIG: storag
   accepted variant in `respuestas` (first one is shown as the solution). `ordena` shows `palabras` shuffled.
 - Same nav pattern and closing `.footer-sitios` line as the owner's other sites (policy "Mismo menú y pie" in
   `../kopi-docs/politicas.md`), but with its own light theme. `aviso-legal.html` must cover anything stored.
+  "Trainers" dropdown (`.nav-menu`, opened by `assets/nav.js`) just before "Arquitechthor" on every page, with
+  links to the other six trainers in footer order; when a trainer is added or renamed, update it in all seven
+  repos.
 
 ## Progress requires the Kopi account (shared `assets/cuenta.js`)
 
