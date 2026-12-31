@@ -172,33 +172,85 @@ L.append(dict(
     ],
 ))
 
+def voz(t):
+    """Texto en italiano con su botón 🔊 para el HTML de una explicación (mismo marcado que CursoVoz.boton)."""
+    return (f'<span lang="it">{t}</span><button class="btn-voz" type="button" data-decir="{t}" '
+            f'aria-label="Escuchar: {t}" title="Escuchar">🔊</button>')
+
+
+def nota(t):
+    return f'<span class="voc-nota">{t}</span>'
+
+
+def tabla(cabecera, filas):
+    return ('<div class="tabla-scroll"><table class="tabla-gramatica"><thead><tr>'
+            + ''.join(f'<th>{c}</th>' for c in cabecera) + '</tr></thead><tbody>'
+            + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in f) + '</tr>' for f in filas) + '</tbody></table></div>')
+
+
+# <numeri-tabla>, <numeri-maquina> y <numeri-practica> son las piezas interactivas de assets/numeri.js.
 L.append(dict(
     id='numeri', lugar='Bari', lat=41.12, lon=16.87, etiqueta='n', requiere=['pronuncia'],
     titulo='Bari: números y precios',
-    resumen='En el puerto de los ferris hacia Grecia cuentas del 0 al 100 y preguntas cuánto cuesta.',
-    objetivos=['Contar del 0 al 100.', 'Preguntar y entender precios.', 'Decir cantidades con «quanto / quanti».'],
+    resumen='En el puerto de los ferris hacia Grecia aprendes las 31 piezas y las cuatro reglas con las que se forma cualquier número, y preguntas cuánto cuesta.',
+    objetivos=['Formar y entender cualquier número, del 0 a los millones, a partir de 31 piezas.',
+               'Reconocer los patrones: -dici, las decenas, la vocal que cae y -tré.',
+               'Preguntar y entender precios, también con céntimos.'],
     vocabulario=[
-        dict(t='uno, due, tre', es='uno, dos, tres'), dict(t='quattro, cinque, sei', es='cuatro, cinco, seis'), dict(t='sette, otto, nove, dieci', es='siete, ocho, nueve, diez'),
-        dict(t='undici, dodici', es='once, doce'), dict(t='venti', es='veinte'), dict(t='ventuno', es='veintiuno', nota='Se pierde la vocal: venti + uno.'),
-        dict(t='trenta, quaranta, cinquanta', es='treinta, cuarenta, cincuenta'), dict(t='cento', es='cien'), dict(t='Quanto costa?', es='¿Cuánto cuesta?'),
-        dict(t='Quanto costano?', es='¿Cuánto cuestan?'), dict(t='euro', es='euros', nota='No cambia en plural: dieci euro.'),
+        dict(t='zero, uno, due, tre', es='0, 1, 2, 3'), dict(t='quattro, cinque, sei', es='4, 5, 6'), dict(t='sette, otto, nove, dieci', es='7, 8, 9, 10'),
+        dict(t='undici, dodici, tredici', es='11, 12, 13'), dict(t='quattordici, quindici, sedici', es='14, 15, 16'),
+        dict(t='diciassette, diciotto', es='17, 18'), dict(t='diciannove', es='19'),
+        dict(t='venti, trenta, quaranta', es='20, 30, 40'), dict(t='cinquanta, sessanta', es='50, 60'), dict(t='settanta, ottanta, novanta', es='70, 80, 90'),
+        dict(t='cento', es='cien, ciento', nota='Siempre igual: no hay diferencia entre «cien» y «ciento».'),
+        dict(t='mille, duemila', es='mil, dos mil', nota='mille solo para 1000; desde 2000, -mila.'),
+        dict(t='un milione, due milioni', es='un millón, dos millones'),
+        dict(t='Quanto costa?', es='¿Cuánto cuesta?'), dict(t='Quanto costano?', es='¿Cuánto cuestan?'),
+        dict(t='euro', es='euro, euros', nota='No cambia en plural: dieci euro.'), dict(t='centesimi', es='céntimos'),
     ],
     explicacion=[
-        dict(titulo='Decenas', html='<p><span lang="it">venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta</span>. Con <em>uno</em> y <em>otto</em> la decena pierde su vocal final: <span lang="it">ventuno, ventotto, trentuno</span>. Todo se escribe junto: <span lang="it">trentacinque</span>.</p>'),
-        dict(titulo='Precios', html='<p><span lang="it">Quanto costa il biglietto?</span> → <span lang="it">Costa venti euro.</span> «Euro» no cambia en plural. Los céntimos son <span lang="it">centesimi</span>.</p>'),
+        dict(titulo='31 piezas para todos los números', html='<p>No hay que memorizar cien números, sino <strong>31 piezas</strong>: del 0 al 19 (20 piezas), las decenas del 20 al 90 (8), <span lang="it">cento</span>, <span lang="it">mille</span> y <span lang="it">milione</span>. Con ellas y cuatro reglas llegas hasta 999.999.999:</p><ol><li><strong>Se pegan de mayor a menor, sin «y»</strong>: treinta y cinco → <span lang="it">trentacinque</span>.</li><li><strong>Con 1 y 8, la decena pierde su vocal</strong>: <span lang="it">venti + uno → ventuno</span>, <span lang="it">venti + otto → ventotto</span>.</li><li><strong>El 3 al final lleva tilde</strong>: <span lang="it">tre</span>, pero <span lang="it">ventitré, centotré</span>.</li><li><strong><span lang="it">mille</span> cambia a <span lang="it">-mila</span></strong> desde 2000: <span lang="it">mille, duemila, tremila</span>.</li></ol>'),
+        dict(titulo='Del 11 al 19: ¿«dici» detrás o delante?', html='<p><span lang="it">-dici</span> es «diez». Del 11 al 16 va <strong>detrás</strong>; del 17 al 19 pasa <strong>delante</strong>. En español el cambio llega antes, en el 16 (quince → <strong>dieci</strong>séis); en italiano, en el 17.</p>'
+             + tabla(['Detrás (11–16)', 'Delante (17–19)'], [
+                 ['11 ' + voz('undici'), '17 ' + voz('diciassette')], ['12 ' + voz('dodici'), '18 ' + voz('diciotto')],
+                 ['13 ' + voz('tredici'), '19 ' + voz('diciannove')], ['14 ' + voz('quattordici'), ''], ['15 ' + voz('quindici'), ''], ['16 ' + voz('sedici'), '']])
+             + '<p>Del 11 al 16 la fuerza cae justo antes de <span lang="it">-dici</span>: <span lang="it"><strong>un</strong>dici, <strong>do</strong>dici, <strong>se</strong>dici</span>. Fíjate en las dobles: <span lang="it">dicia<strong>ss</strong>ette, dicia<strong>nn</strong>ove</span>.</p>'),
+        dict(titulo='Las decenas: unidad + -anta', html='<p>Desde el 40, todas acaban en <span lang="it">-anta</span> y se parecen a su unidad. Solo <span lang="it">venti</span> y <span lang="it">trenta</span> van por libre.</p>'
+             + tabla(['Unidad', 'Decena'], [
+                 ['2 <span lang="it">due</span>', '20 ' + voz('venti')], ['3 <span lang="it">tre</span>', '30 ' + voz('trenta')],
+                 ['4 <span lang="it">quattro</span>', '40 ' + voz('quaranta')], ['5 <span lang="it">cinque</span>', '50 ' + voz('cinquanta')],
+                 ['6 <span lang="it"><strong>s</strong>ei</span>', '60 ' + voz('sessanta')], ['7 <span lang="it">se<strong>tt</strong>e</span>', '70 ' + voz('settanta')],
+                 ['8 <span lang="it">otto</span>', '80 ' + voz('ottanta')], ['9 <span lang="it">nove</span>', '90 ' + voz('novanta')]])
+             + '<p>Las que más se confunden de oído son 60 y 70: <span lang="it">se<strong>ss</strong>anta</span> suena con s, como <span lang="it">sei</span>; <span lang="it">se<strong>tt</strong>anta</span>, con t, como <span lang="it">sette</span>.</p>'),
+        dict(titulo='El mapa del 0 al 99', html='<p>Toca un número para oírlo y ver cómo se forma, o un patrón para resaltarlo. Cada fila repite lo mismo: decena, vocal que cae en el 1 y el 8, tilde en el 3, y el resto solo se pega.</p><numeri-tabla></numeri-tabla>'),
+        dict(titulo='Cientos, miles y millones', html=tabla(['Cifra', 'Italiano y qué pasa'], [
+                 ['100', voz('cento') + nota('Sin «un» delante.')], ['200', voz('duecento') + nota('Unidad + cento. No cambia nunca: ni plural ni femenino.')],
+                 ['101', voz('centouno') + nota('cento no pierde la vocal con uno.')], ['108', voz('centootto') + nota('Tampoco con otto, aunque también verás «centotto».')],
+                 ['180', voz('centottanta') + nota('Con ottanta sí la pierde.')],
+                 ['1.000', voz('mille') + nota('Sin «un» delante.')], ['2.000', voz('duemila') + nota('mille → -mila.')],
+                 ['23.000', voz('ventitremila') + nota('Aquí tre no va al final: sin tilde.')],
+                 ['1.000.000', voz('un milione') + nota('Con «un» y separado.')], ['2.500.000', voz('due milioni cinquecentomila') + nota('milioni va suelto; el resto, junto.')]])
+             + '<p>Los años se leen como cualquier número, igual que en español: 1998 es ' + voz('millenovecentonovantotto') + ' y 2027 es ' + voz('duemilaventisette') + '.</p>'),
+        dict(titulo='La máquina de números', html='<p>Escribe el número que quieras y mira de qué piezas está hecho. Cada color es un tipo de pieza.</p><numeri-maquina></numeri-maquina>'),
+        dict(titulo='Precios', html='<p><span lang="it">Quanto costa il biglietto?</span> → <span lang="it">Costa venti euro.</span> Si preguntas por varias cosas: <span lang="it">Quanto costano le cartoline?</span></p><p>«Euro» no cambia en plural. Los céntimos van detrás de «e», y la palabra <span lang="it">centesimi</span> casi siempre se calla: 3,50 € es ' + voz('tre euro e cinquanta') + '. Sin euros sí se dice: 0,80 € es ' + voz('ottanta centesimi') + '.</p>'),
+        dict(titulo='Practica sin fin', html='<p>Números al azar para coger soltura. No cuenta para superar la lección ni se guarda.</p><numeri-practica></numeri-practica>'),
     ],
     frases=[dict(t='Quanto costa il traghetto per la Grecia?', es='¿Cuánto cuesta el ferri a Grecia?'), dict(t='Sono ottanta euro.', es='Son ochenta euros.'),
+            dict(t='Costa dodici euro e cinquanta.', es='Cuesta doce euros con cincuenta.'), dict(t='Il treno parte dal binario diciassette.', es='El tren sale de la vía diecisiete.'),
             dict(t='È troppo caro!', es='¡Es demasiado caro!')],
     cultura=dict(titulo='Curiosidad de Bari', html='<p>En el casco antiguo de Bari las señoras hacen <em>orecchiette</em> a mano en la calle, delante de su casa, y las venden al peso: ¡buen sitio para practicar los números!</p>'),
     ejercicios=[
         dict(tipo='elige', pregunta='¿Cómo se dice 28?', opciones=['ventiotto', 'ventotto', 'vent\'otto', 'venti otto'], correcta=1, explicacion='venti pierde la i delante de otto.'),
-        dict(tipo='escribe', pregunta='Escribe en letras el número 7.', respuestas=['sette'], explicacion='sette, con doble t.'),
-        dict(tipo='escucha', texto='Costa quaranta euro.', opciones=['Cuesta 40 euros.', 'Cuesta 14 euros.', 'Cuesta 4 euros.', 'Cuesta 400 euros.'], correcta=0),
-        dict(tipo='elige', pregunta='¿Cuánto cuestan (plural) las postales?', opciones=['Quanto costa le cartoline?', 'Quanto costano le cartoline?', 'Quanti costa le cartoline?', 'Che costa le cartoline?'], correcta=1),
-        dict(tipo='elige', pregunta='«cento» es…', opciones=['100', '1000', '10', '50'], correcta=0),
-        dict(tipo='escribe', pregunta='Escribe el número 21 en italiano.', respuestas=['ventuno'], explicacion='venti + uno → ventuno.'),
+        dict(tipo='escribe', pregunta='Escribe en letras el número 17.', respuestas=['diciassette'], explicacion='Desde el 17, dici- va delante; y con doble s: diciassette.'),
+        dict(tipo='elige', pregunta='¿Cómo se dice 16?', opciones=['diciassei', 'sedici', 'seidici', 'dicisei'], correcta=1, explicacion='Hasta el 16, -dici va detrás: sedici.'),
+        dict(tipo='escucha', texto='Costa sessanta euro.', opciones=['Cuesta 60 euros.', 'Cuesta 70 euros.', 'Cuesta 16 euros.', 'Cuesta 600 euros.'], correcta=0, explicacion='sessanta, con s como sei. 70 es settanta.'),
+        dict(tipo='escribe', pregunta='Escribe en letras el número 21.', respuestas=['ventuno'], explicacion='venti + uno → ventuno.'),
+        dict(tipo='elige', pregunta='¿Cuál está bien escrito?', opciones=['trentatre', 'trentatré', 'trenta e tre', 'trentré'], correcta=1, explicacion='Todo junto, sin «y», y con tilde: tre al final de un compuesto es -tré.'),
+        dict(tipo='elige', pregunta='¿Qué número es «centottantuno»?', opciones=['108', '118', '181', '801'], correcta=2, explicacion='cento + ottanta + uno: 181.'),
+        dict(tipo='escribe', pregunta='Escribe en letras el número 3000.', respuestas=['tremila'], explicacion='mille pasa a -mila: tremila.'),
+        dict(tipo='escucha', texto='Millenovecentonovantotto.', pregunta='¿Qué año has oído?', opciones=['1988', '1998', '1997', '1898'], correcta=1, explicacion='mille + nove + cento + novanta + otto: 1998.'),
+        dict(tipo='elige', pregunta='¿Cuánto cuestan (plural) las postales?', opciones=['Quanto costa le cartoline?', 'Quanto costano le cartoline?', 'Quanti costa le cartoline?', 'Che costa le cartoline?'], correcta=1, explicacion='Varias cosas: costano.'),
+        dict(tipo='elige', pregunta='¿Cómo se dice 3,50 €?', opciones=['tre euri e cinquanta', 'tre euro e cinquanta', 'tre euro e quindici', 'trecinquanta euri'], correcta=1, explicacion='euro no cambia en plural; los céntimos, detrás de «e».'),
         dict(tipo='ordena', pregunta='Ordena: «¿Cuánto cuesta el billete?»', palabras=['Quanto', 'costa', 'il', 'biglietto?']),
-        dict(tipo='elige', pregunta='«È troppo caro» significa…', opciones=['Es muy barato', 'Es demasiado caro', 'Es mi coche', 'Es un regalo'], correcta=1),
     ],
 ))
 

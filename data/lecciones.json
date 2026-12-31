@@ -576,45 +576,66 @@
     "pronuncia"
    ],
    "titulo": "Bari: números y precios",
-   "resumen": "En el puerto de los ferris hacia Grecia cuentas del 0 al 100 y preguntas cuánto cuesta.",
+   "resumen": "En el puerto de los ferris hacia Grecia aprendes las 31 piezas y las cuatro reglas con las que se forma cualquier número, y preguntas cuánto cuesta.",
    "objetivos": [
-    "Contar del 0 al 100.",
-    "Preguntar y entender precios.",
-    "Decir cantidades con «quanto / quanti»."
+    "Formar y entender cualquier número, del 0 a los millones, a partir de 31 piezas.",
+    "Reconocer los patrones: -dici, las decenas, la vocal que cae y -tré.",
+    "Preguntar y entender precios, también con céntimos."
    ],
    "vocabulario": [
     {
-     "t": "uno, due, tre",
-     "es": "uno, dos, tres"
+     "t": "zero, uno, due, tre",
+     "es": "0, 1, 2, 3"
     },
     {
      "t": "quattro, cinque, sei",
-     "es": "cuatro, cinco, seis"
+     "es": "4, 5, 6"
     },
     {
      "t": "sette, otto, nove, dieci",
-     "es": "siete, ocho, nueve, diez"
+     "es": "7, 8, 9, 10"
     },
     {
-     "t": "undici, dodici",
-     "es": "once, doce"
+     "t": "undici, dodici, tredici",
+     "es": "11, 12, 13"
     },
     {
-     "t": "venti",
-     "es": "veinte"
+     "t": "quattordici, quindici, sedici",
+     "es": "14, 15, 16"
     },
     {
-     "t": "ventuno",
-     "es": "veintiuno",
-     "nota": "Se pierde la vocal: venti + uno."
+     "t": "diciassette, diciotto",
+     "es": "17, 18"
     },
     {
-     "t": "trenta, quaranta, cinquanta",
-     "es": "treinta, cuarenta, cincuenta"
+     "t": "diciannove",
+     "es": "19"
+    },
+    {
+     "t": "venti, trenta, quaranta",
+     "es": "20, 30, 40"
+    },
+    {
+     "t": "cinquanta, sessanta",
+     "es": "50, 60"
+    },
+    {
+     "t": "settanta, ottanta, novanta",
+     "es": "70, 80, 90"
     },
     {
      "t": "cento",
-     "es": "cien"
+     "es": "cien, ciento",
+     "nota": "Siempre igual: no hay diferencia entre «cien» y «ciento»."
+    },
+    {
+     "t": "mille, duemila",
+     "es": "mil, dos mil",
+     "nota": "mille solo para 1000; desde 2000, -mila."
+    },
+    {
+     "t": "un milione, due milioni",
+     "es": "un millón, dos millones"
     },
     {
      "t": "Quanto costa?",
@@ -626,18 +647,46 @@
     },
     {
      "t": "euro",
-     "es": "euros",
+     "es": "euro, euros",
      "nota": "No cambia en plural: dieci euro."
+    },
+    {
+     "t": "centesimi",
+     "es": "céntimos"
     }
    ],
    "explicacion": [
     {
-     "titulo": "Decenas",
-     "html": "<p><span lang=\"it\">venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta</span>. Con <em>uno</em> y <em>otto</em> la decena pierde su vocal final: <span lang=\"it\">ventuno, ventotto, trentuno</span>. Todo se escribe junto: <span lang=\"it\">trentacinque</span>.</p>"
+     "titulo": "31 piezas para todos los números",
+     "html": "<p>No hay que memorizar cien números, sino <strong>31 piezas</strong>: del 0 al 19 (20 piezas), las decenas del 20 al 90 (8), <span lang=\"it\">cento</span>, <span lang=\"it\">mille</span> y <span lang=\"it\">milione</span>. Con ellas y cuatro reglas llegas hasta 999.999.999:</p><ol><li><strong>Se pegan de mayor a menor, sin «y»</strong>: treinta y cinco → <span lang=\"it\">trentacinque</span>.</li><li><strong>Con 1 y 8, la decena pierde su vocal</strong>: <span lang=\"it\">venti + uno → ventuno</span>, <span lang=\"it\">venti + otto → ventotto</span>.</li><li><strong>El 3 al final lleva tilde</strong>: <span lang=\"it\">tre</span>, pero <span lang=\"it\">ventitré, centotré</span>.</li><li><strong><span lang=\"it\">mille</span> cambia a <span lang=\"it\">-mila</span></strong> desde 2000: <span lang=\"it\">mille, duemila, tremila</span>.</li></ol>"
+    },
+    {
+     "titulo": "Del 11 al 19: ¿«dici» detrás o delante?",
+     "html": "<p><span lang=\"it\">-dici</span> es «diez». Del 11 al 16 va <strong>detrás</strong>; del 17 al 19 pasa <strong>delante</strong>. En español el cambio llega antes, en el 16 (quince → <strong>dieci</strong>séis); en italiano, en el 17.</p><div class=\"tabla-scroll\"><table class=\"tabla-gramatica\"><thead><tr><th>Detrás (11–16)</th><th>Delante (17–19)</th></tr></thead><tbody><tr><td>11 <span lang=\"it\">undici</span><button class=\"btn-voz\" type=\"button\" data-decir=\"undici\" aria-label=\"Escuchar: undici\" title=\"Escuchar\">🔊</button></td><td>17 <span lang=\"it\">diciassette</span><button class=\"btn-voz\" type=\"button\" data-decir=\"diciassette\" aria-label=\"Escuchar: diciassette\" title=\"Escuchar\">🔊</button></td></tr><tr><td>12 <span lang=\"it\">dodici</span><button class=\"btn-voz\" type=\"button\" data-decir=\"dodici\" aria-label=\"Escuchar: dodici\" title=\"Escuchar\">🔊</button></td><td>18 <span lang=\"it\">diciotto</span><button class=\"btn-voz\" type=\"button\" data-decir=\"diciotto\" aria-label=\"Escuchar: diciotto\" title=\"Escuchar\">🔊</button></td></tr><tr><td>13 <span lang=\"it\">tredici</span><button class=\"btn-voz\" type=\"button\" data-decir=\"tredici\" aria-label=\"Escuchar: tredici\" title=\"Escuchar\">🔊</button></td><td>19 <span lang=\"it\">diciannove</span><button class=\"btn-voz\" type=\"button\" data-decir=\"diciannove\" aria-label=\"Escuchar: diciannove\" title=\"Escuchar\">🔊</button></td></tr><tr><td>14 <span lang=\"it\">quattordici</span><button class=\"btn-voz\" type=\"button\" data-decir=\"quattordici\" aria-label=\"Escuchar: quattordici\" title=\"Escuchar\">🔊</button></td><td></td></tr><tr><td>15 <span lang=\"it\">quindici</span><button class=\"btn-voz\" type=\"button\" data-decir=\"quindici\" aria-label=\"Escuchar: quindici\" title=\"Escuchar\">🔊</button></td><td></td></tr><tr><td>16 <span lang=\"it\">sedici</span><button class=\"btn-voz\" type=\"button\" data-decir=\"sedici\" aria-label=\"Escuchar: sedici\" title=\"Escuchar\">🔊</button></td><td></td></tr></tbody></table></div><p>Del 11 al 16 la fuerza cae justo antes de <span lang=\"it\">-dici</span>: <span lang=\"it\"><strong>un</strong>dici, <strong>do</strong>dici, <strong>se</strong>dici</span>. Fíjate en las dobles: <span lang=\"it\">dicia<strong>ss</strong>ette, dicia<strong>nn</strong>ove</span>.</p>"
+    },
+    {
+     "titulo": "Las decenas: unidad + -anta",
+     "html": "<p>Desde el 40, todas acaban en <span lang=\"it\">-anta</span> y se parecen a su unidad. Solo <span lang=\"it\">venti</span> y <span lang=\"it\">trenta</span> van por libre.</p><div class=\"tabla-scroll\"><table class=\"tabla-gramatica\"><thead><tr><th>Unidad</th><th>Decena</th></tr></thead><tbody><tr><td>2 <span lang=\"it\">due</span></td><td>20 <span lang=\"it\">venti</span><button class=\"btn-voz\" type=\"button\" data-decir=\"venti\" aria-label=\"Escuchar: venti\" title=\"Escuchar\">🔊</button></td></tr><tr><td>3 <span lang=\"it\">tre</span></td><td>30 <span lang=\"it\">trenta</span><button class=\"btn-voz\" type=\"button\" data-decir=\"trenta\" aria-label=\"Escuchar: trenta\" title=\"Escuchar\">🔊</button></td></tr><tr><td>4 <span lang=\"it\">quattro</span></td><td>40 <span lang=\"it\">quaranta</span><button class=\"btn-voz\" type=\"button\" data-decir=\"quaranta\" aria-label=\"Escuchar: quaranta\" title=\"Escuchar\">🔊</button></td></tr><tr><td>5 <span lang=\"it\">cinque</span></td><td>50 <span lang=\"it\">cinquanta</span><button class=\"btn-voz\" type=\"button\" data-decir=\"cinquanta\" aria-label=\"Escuchar: cinquanta\" title=\"Escuchar\">🔊</button></td></tr><tr><td>6 <span lang=\"it\"><strong>s</strong>ei</span></td><td>60 <span lang=\"it\">sessanta</span><button class=\"btn-voz\" type=\"button\" data-decir=\"sessanta\" aria-label=\"Escuchar: sessanta\" title=\"Escuchar\">🔊</button></td></tr><tr><td>7 <span lang=\"it\">se<strong>tt</strong>e</span></td><td>70 <span lang=\"it\">settanta</span><button class=\"btn-voz\" type=\"button\" data-decir=\"settanta\" aria-label=\"Escuchar: settanta\" title=\"Escuchar\">🔊</button></td></tr><tr><td>8 <span lang=\"it\">otto</span></td><td>80 <span lang=\"it\">ottanta</span><button class=\"btn-voz\" type=\"button\" data-decir=\"ottanta\" aria-label=\"Escuchar: ottanta\" title=\"Escuchar\">🔊</button></td></tr><tr><td>9 <span lang=\"it\">nove</span></td><td>90 <span lang=\"it\">novanta</span><button class=\"btn-voz\" type=\"button\" data-decir=\"novanta\" aria-label=\"Escuchar: novanta\" title=\"Escuchar\">🔊</button></td></tr></tbody></table></div><p>Las que más se confunden de oído son 60 y 70: <span lang=\"it\">se<strong>ss</strong>anta</span> suena con s, como <span lang=\"it\">sei</span>; <span lang=\"it\">se<strong>tt</strong>anta</span>, con t, como <span lang=\"it\">sette</span>.</p>"
+    },
+    {
+     "titulo": "El mapa del 0 al 99",
+     "html": "<p>Toca un número para oírlo y ver cómo se forma, o un patrón para resaltarlo. Cada fila repite lo mismo: decena, vocal que cae en el 1 y el 8, tilde en el 3, y el resto solo se pega.</p><numeri-tabla></numeri-tabla>"
+    },
+    {
+     "titulo": "Cientos, miles y millones",
+     "html": "<div class=\"tabla-scroll\"><table class=\"tabla-gramatica\"><thead><tr><th>Cifra</th><th>Italiano y qué pasa</th></tr></thead><tbody><tr><td>100</td><td><span lang=\"it\">cento</span><button class=\"btn-voz\" type=\"button\" data-decir=\"cento\" aria-label=\"Escuchar: cento\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">Sin «un» delante.</span></td></tr><tr><td>200</td><td><span lang=\"it\">duecento</span><button class=\"btn-voz\" type=\"button\" data-decir=\"duecento\" aria-label=\"Escuchar: duecento\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">Unidad + cento. No cambia nunca: ni plural ni femenino.</span></td></tr><tr><td>101</td><td><span lang=\"it\">centouno</span><button class=\"btn-voz\" type=\"button\" data-decir=\"centouno\" aria-label=\"Escuchar: centouno\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">cento no pierde la vocal con uno.</span></td></tr><tr><td>108</td><td><span lang=\"it\">centootto</span><button class=\"btn-voz\" type=\"button\" data-decir=\"centootto\" aria-label=\"Escuchar: centootto\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">Tampoco con otto, aunque también verás «centotto».</span></td></tr><tr><td>180</td><td><span lang=\"it\">centottanta</span><button class=\"btn-voz\" type=\"button\" data-decir=\"centottanta\" aria-label=\"Escuchar: centottanta\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">Con ottanta sí la pierde.</span></td></tr><tr><td>1.000</td><td><span lang=\"it\">mille</span><button class=\"btn-voz\" type=\"button\" data-decir=\"mille\" aria-label=\"Escuchar: mille\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">Sin «un» delante.</span></td></tr><tr><td>2.000</td><td><span lang=\"it\">duemila</span><button class=\"btn-voz\" type=\"button\" data-decir=\"duemila\" aria-label=\"Escuchar: duemila\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">mille → -mila.</span></td></tr><tr><td>23.000</td><td><span lang=\"it\">ventitremila</span><button class=\"btn-voz\" type=\"button\" data-decir=\"ventitremila\" aria-label=\"Escuchar: ventitremila\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">Aquí tre no va al final: sin tilde.</span></td></tr><tr><td>1.000.000</td><td><span lang=\"it\">un milione</span><button class=\"btn-voz\" type=\"button\" data-decir=\"un milione\" aria-label=\"Escuchar: un milione\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">Con «un» y separado.</span></td></tr><tr><td>2.500.000</td><td><span lang=\"it\">due milioni cinquecentomila</span><button class=\"btn-voz\" type=\"button\" data-decir=\"due milioni cinquecentomila\" aria-label=\"Escuchar: due milioni cinquecentomila\" title=\"Escuchar\">🔊</button><span class=\"voc-nota\">milioni va suelto; el resto, junto.</span></td></tr></tbody></table></div><p>Los años se leen como cualquier número, igual que en español: 1998 es <span lang=\"it\">millenovecentonovantotto</span><button class=\"btn-voz\" type=\"button\" data-decir=\"millenovecentonovantotto\" aria-label=\"Escuchar: millenovecentonovantotto\" title=\"Escuchar\">🔊</button> y 2027 es <span lang=\"it\">duemilaventisette</span><button class=\"btn-voz\" type=\"button\" data-decir=\"duemilaventisette\" aria-label=\"Escuchar: duemilaventisette\" title=\"Escuchar\">🔊</button>.</p>"
+    },
+    {
+     "titulo": "La máquina de números",
+     "html": "<p>Escribe el número que quieras y mira de qué piezas está hecho. Cada color es un tipo de pieza.</p><numeri-maquina></numeri-maquina>"
     },
     {
      "titulo": "Precios",
-     "html": "<p><span lang=\"it\">Quanto costa il biglietto?</span> → <span lang=\"it\">Costa venti euro.</span> «Euro» no cambia en plural. Los céntimos son <span lang=\"it\">centesimi</span>.</p>"
+     "html": "<p><span lang=\"it\">Quanto costa il biglietto?</span> → <span lang=\"it\">Costa venti euro.</span> Si preguntas por varias cosas: <span lang=\"it\">Quanto costano le cartoline?</span></p><p>«Euro» no cambia en plural. Los céntimos van detrás de «e», y la palabra <span lang=\"it\">centesimi</span> casi siempre se calla: 3,50 € es <span lang=\"it\">tre euro e cinquanta</span><button class=\"btn-voz\" type=\"button\" data-decir=\"tre euro e cinquanta\" aria-label=\"Escuchar: tre euro e cinquanta\" title=\"Escuchar\">🔊</button>. Sin euros sí se dice: 0,80 € es <span lang=\"it\">ottanta centesimi</span><button class=\"btn-voz\" type=\"button\" data-decir=\"ottanta centesimi\" aria-label=\"Escuchar: ottanta centesimi\" title=\"Escuchar\">🔊</button>.</p>"
+    },
+    {
+     "titulo": "Practica sin fin",
+     "html": "<p>Números al azar para coger soltura. No cuenta para superar la lección ni se guarda.</p><numeri-practica></numeri-practica>"
     }
    ],
    "frases": [
@@ -648,6 +697,14 @@
     {
      "t": "Sono ottanta euro.",
      "es": "Son ochenta euros."
+    },
+    {
+     "t": "Costa dodici euro e cinquanta.",
+     "es": "Cuesta doce euros con cincuenta."
+    },
+    {
+     "t": "Il treno parte dal binario diciassette.",
+     "es": "El tren sale de la vía diecisiete."
     },
     {
      "t": "È troppo caro!",
@@ -673,22 +730,88 @@
     },
     {
      "tipo": "escribe",
-     "pregunta": "Escribe en letras el número 7.",
+     "pregunta": "Escribe en letras el número 17.",
      "respuestas": [
-      "sette"
+      "diciassette"
      ],
-     "explicacion": "sette, con doble t."
+     "explicacion": "Desde el 17, dici- va delante; y con doble s: diciassette."
+    },
+    {
+     "tipo": "elige",
+     "pregunta": "¿Cómo se dice 16?",
+     "opciones": [
+      "diciassei",
+      "sedici",
+      "seidici",
+      "dicisei"
+     ],
+     "correcta": 1,
+     "explicacion": "Hasta el 16, -dici va detrás: sedici."
     },
     {
      "tipo": "escucha",
-     "texto": "Costa quaranta euro.",
+     "texto": "Costa sessanta euro.",
      "opciones": [
-      "Cuesta 40 euros.",
-      "Cuesta 14 euros.",
-      "Cuesta 4 euros.",
-      "Cuesta 400 euros."
+      "Cuesta 60 euros.",
+      "Cuesta 70 euros.",
+      "Cuesta 16 euros.",
+      "Cuesta 600 euros."
      ],
-     "correcta": 0
+     "correcta": 0,
+     "explicacion": "sessanta, con s como sei. 70 es settanta."
+    },
+    {
+     "tipo": "escribe",
+     "pregunta": "Escribe en letras el número 21.",
+     "respuestas": [
+      "ventuno"
+     ],
+     "explicacion": "venti + uno → ventuno."
+    },
+    {
+     "tipo": "elige",
+     "pregunta": "¿Cuál está bien escrito?",
+     "opciones": [
+      "trentatre",
+      "trentatré",
+      "trenta e tre",
+      "trentré"
+     ],
+     "correcta": 1,
+     "explicacion": "Todo junto, sin «y», y con tilde: tre al final de un compuesto es -tré."
+    },
+    {
+     "tipo": "elige",
+     "pregunta": "¿Qué número es «centottantuno»?",
+     "opciones": [
+      "108",
+      "118",
+      "181",
+      "801"
+     ],
+     "correcta": 2,
+     "explicacion": "cento + ottanta + uno: 181."
+    },
+    {
+     "tipo": "escribe",
+     "pregunta": "Escribe en letras el número 3000.",
+     "respuestas": [
+      "tremila"
+     ],
+     "explicacion": "mille pasa a -mila: tremila."
+    },
+    {
+     "tipo": "escucha",
+     "texto": "Millenovecentonovantotto.",
+     "pregunta": "¿Qué año has oído?",
+     "opciones": [
+      "1988",
+      "1998",
+      "1997",
+      "1898"
+     ],
+     "correcta": 1,
+     "explicacion": "mille + nove + cento + novanta + otto: 1998."
     },
     {
      "tipo": "elige",
@@ -699,26 +822,20 @@
       "Quanti costa le cartoline?",
       "Che costa le cartoline?"
      ],
-     "correcta": 1
+     "correcta": 1,
+     "explicacion": "Varias cosas: costano."
     },
     {
      "tipo": "elige",
-     "pregunta": "«cento» es…",
+     "pregunta": "¿Cómo se dice 3,50 €?",
      "opciones": [
-      "100",
-      "1000",
-      "10",
-      "50"
+      "tre euri e cinquanta",
+      "tre euro e cinquanta",
+      "tre euro e quindici",
+      "trecinquanta euri"
      ],
-     "correcta": 0
-    },
-    {
-     "tipo": "escribe",
-     "pregunta": "Escribe el número 21 en italiano.",
-     "respuestas": [
-      "ventuno"
-     ],
-     "explicacion": "venti + uno → ventuno."
+     "correcta": 1,
+     "explicacion": "euro no cambia en plural; los céntimos, detrás de «e»."
     },
     {
      "tipo": "ordena",
@@ -729,17 +846,6 @@
       "il",
       "biglietto?"
      ]
-    },
-    {
-     "tipo": "elige",
-     "pregunta": "«È troppo caro» significa…",
-     "opciones": [
-      "Es muy barato",
-      "Es demasiado caro",
-      "Es mi coche",
-      "Es un regalo"
-     ],
-     "correcta": 1
     }
    ]
   },

@@ -294,3 +294,31 @@ h1 .acento { color: var(--acento); font-style: italic; }
 .muestra-disponible { background: #e0a640; border-color: #7a4b14 !important; }
 .muestra-bloqueada { background: #e8dcc4; }
 .muestra-ruta { width: 26px !important; height: 0 !important; border-radius: 0 !important; border: 0 !important; border-top: 3px dashed var(--mapa-ruta) !important; }
+
+/* Números (assets/numeri.js, lección de Bari): cada tipo de pieza y cada patrón con su color. */
+numeri-tabla, numeri-maquina, numeri-practica { display: block; margin-top: 12px; }
+.num-visor { background: var(--fondo); border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 14px; margin: 10px 0; }
+.num-visor p, .num-pregunta p { margin: 0 0 6px; }
+.num-cifra { font: 700 26px/1.2 var(--fuente-titulos); color: var(--titulos); }
+.num-palabra { font-size: 24px; font-weight: 700; line-height: 1.3; color: var(--titulos); overflow-wrap: anywhere; }
+.num-suma { color: var(--texto-suave); }
+.num-reglas { margin: 0 0 8px; padding-left: 20px; font-size: 15px; }
+.num-voces, .num-acciones, .num-filtros, .num-ejemplos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.num-ejemplos, .num-acciones { margin: 10px 0; }
+.np-unidad { color: #8c3720; } .np-dici { color: #6a3f86; } .np-decena { color: #4c6428; }
+.np-cien { color: #1f5f78; } .np-mil { color: #8a5a00; } .np-millon { color: #7a2450; }
+.num-rejilla { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin-top: 12px; }
+.num-celda { min-height: 38px; padding: 0; border: 1px solid var(--borde-fuerte); border-radius: 6px; font: 600 15px var(--fuente-texto); color: var(--titulos); cursor: pointer; }
+.num-celda[aria-pressed="true"] { outline: 3px solid var(--acento); outline-offset: 0; }
+.num-apagada { opacity: .25; }
+.num-filtro { border: 1px solid var(--borde-fuerte); border-radius: 999px; padding: 6px 12px; font: 600 13.5px var(--fuente-texto); color: var(--titulos); cursor: pointer; }
+.num-filtro[aria-pressed="true"] { outline: 3px solid var(--acento); }
+.num-base { background: #f0c9a8; } .num-dici { background: #dccbe8; } .num-dicia { background: #c3a9d8; } .num-decena { background: #c9d6a4; }
+.num-pierde { background: #f0b3a0; } .num-tre { background: #f3d57e; } .num-suma.num-celda, .num-suma.num-filtro { background: #fffaf0; }
+.num-etiqueta, .num-opciones label { font-weight: 700; color: var(--titulos); }
+.num-etiqueta .input, .num-opciones .input { font-weight: 400; margin: 6px 0 10px; }
+.num-opciones { display: grid; gap: 0 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.num-bien { color: var(--ok); font-weight: 700; } .num-mal { color: var(--error); font-weight: 700; }
+.num-racha { font-weight: 700; color: var(--texto-suave); }
+.explicacion .tabla-gramatica { margin-bottom: 12px; }
+.explicacion .btn-voz { margin-left: 6px; }

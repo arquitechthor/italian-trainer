@@ -28,6 +28,12 @@ the "Tema" block). What differs: `assets/config.js` (window.CURSO_CONFIG: storag
 - **Kopi account** (see "Progress requires the Kopi account"): `config.js` declares `KOPI_SITIO` (site `italian-trainer`),
   `datos.js` routes `progreso` to the account and exposes `Curso.puede/avisoCuenta`; `leccion.js` shows the notice
   instead of the exercises and `inicio.js` hides «Empezar de cero» without it.
+- **Numbers (Bari, `numeri`; 2026-12-31):** `assets/numeri.js` (only in this repo, not part of the shared engine; loaded by
+  `leccion.html` before `leccion.js`) defines `window.Numeri` (`letras`, `variantes`, `precio`, `reglas`, 0–999,999,999) and
+  three custom elements written directly in the lesson's `explicacion` HTML: `<numeri-tabla>` (0–99 grid coloured by
+  pattern), `<numeri-maquina>` (any number or price split into pieces) and `<numeri-practica>` (endless drill; needs the
+  Kopi account like every evaluation, stores nothing). Spelling choices: centouno, centootto (centotto accepted),
+  centottanta. In `lecciones_it.py`, `voz()`, `nota()` and `tabla()` help write explanations with 🔊 buttons and tables.
 - **Exercise answers:** `escribe` ignores case, punctuation and accents (missing accents get a warning); list every
   accepted variant in `respuestas` (first one is shown as the solution). `ordena` shows `palabras` shuffled.
 - Same nav pattern and closing `.footer-sitios` line as the owner's other sites (policy "Mismo menú y pie" in
